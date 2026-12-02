@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>RuedaMix - Rocola de Compilados</title>
 <style>
 *{box-sizing:border-box}
@@ -31,6 +31,10 @@ body{margin:0;background:#0b0705;color:#f2f2f2;font-family:'Ubuntu',system-ui,-a
 .arch-sub{margin-top:8px;font-size:12px;letter-spacing:2px;color:#ffd9b0;font-weight:800}
 .arch-sub b{color:#ffd700}
 .badge{display:inline-block;background:linear-gradient(90deg,#ff2e88,#ff6b00);color:#fff;font-weight:900;padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin:12px 0 0;border:1px solid #ffd700}
+.glass,.arch,.vinyl,.tonearm{cursor:pointer}
+.arch:active{transform:scale(.99)}
+.glass:active .vinyl.v-center{transform:scale(.98)}
+.vinyl.v-center:hover{box-shadow:0 0 30px rgba(255,215,0,.9), 0 10px 22px rgba(0,0,0,.7)}
 .glass{margin:14px 10px 0;background:linear-gradient(180deg,#0a0a0a,#1a1a1a);border:3px solid #c0c0c8;border-radius:18px;padding:16px 14px 14px;box-shadow:inset 0 0 0 2px #ffd700, inset 0 0 30px rgba(255,255,255,.08);position:relative;overflow:hidden}
 .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg, rgba(255,255,255,.18) 0%, transparent 18%, transparent 82%, rgba(255,255,255,.12) 100%);pointer-events:none}
 .vinyl-stack{display:flex;justify-content:center;align-items:center;gap:10px;position:relative}
@@ -100,6 +104,108 @@ a.btn{display:block;text-align:center;text-decoration:none;line-height:1.2}
 header{text-align:center}
 .sub{color:#e8c8d8}
 @media(max-width:560px){.vinyl.v-left,.vinyl.v-right{display:none}.vinyl.v-center{width:132px;height:132px}.np-title{font-size:20px}.brand{font-size:46px}}
+
+/* ===== VERIFICADO CELULAR Y TABLET ===== */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+.jukebox{overflow-x:hidden}
+button,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{user-select:none;-webkit-user-select:none}
+select{font-size:16px} /* 16px evita zoom automático en iOS al tocar el desplegable */
+.bubble-tube{pointer-events:none} /* que no tape toques en los costados */
+.glass::after{pointer-events:none}
+.arch,.glass,.vinyl,.tonearm{ -webkit-tap-highlight-color:rgba(255,215,0,.35) }
+/* Tablet 768px */
+@media(max-width:820px){
+  body{padding:12px 8px 32px}
+  .jukebox{padding:12px 12px 16px;border-radius:56px 56px 18px 18px}
+  .brand{font-size:52px}
+  .arch{padding:12px 10px 14px}
+  .glass{margin:12px 4px 0;padding:14px 10px 12px}
+  .selection-panel{margin:12px 4px 0;padding:14px 12px}
+  .speaker{margin:12px 4px 0}
+  .vinyl.v-center{width:132px;height:132px}
+  .vinyl.v-center::before{inset:38px}
+  .vinyl.v-left,.vinyl.v-right{width:70px;height:70px}
+  .vinyl.v-left::before,.vinyl.v-right::before{inset:18px}
+  .tonearm{right:12px;width:58px}
+  .np-title{font-size:22px}
+  .make-selection{font-size:18px;padding:15px 10px;min-height:52px}
+  .coin-slot{min-height:52px}
+  .strip select{padding:13px 10px;min-height:48px}
+  .btn{min-height:48px}
+  .controls-row button{min-height:48px}
+}
+/* Celular 560px */
+@media(max-width:560px){
+  body{padding:8px 6px 28px}
+  .jukebox{padding:10px 8px 14px;border-radius:42px 42px 16px 16px;box-shadow:0 0 0 3px #c0c0c8, 0 0 0 6px #7a2a0a, 0 0 30px rgba(255,80,0,.3), 0 20px 40px rgba(0,0,0,.6)}
+  .bubble-tube{width:16px;top:100px;bottom:220px;opacity:.9}
+  .bubble-tube.left{left:3px}
+  .bubble-tube.right{right:3px}
+  .arch{padding:10px 8px 12px;border-radius:36px 36px 14px 14px}
+  .arch-lights{padding:0 8px 6px}
+  .arch-lights span{width:8px;height:8px}
+  .brand{font-size:40px}
+  .brand small{font-size:11px;letter-spacing:3px}
+  .arch-sub{font-size:10px;letter-spacing:1px;line-height:1.4}
+  .badge{font-size:10px;padding:6px 10px;white-space:normal;line-height:1.3}
+  .glass{margin:10px 2px 0;padding:12px 8px 10px;border-radius:14px}
+  .vinyl-stack{gap:0}
+  .vinyl.v-left,.vinyl.v-right{display:none}
+  .vinyl.v-center{width:128px;height:128px;border-width:3px}
+  .vinyl.v-center::before{inset:36px}
+  .vinyl-label span{font-size:9px}
+  .tonearm{top:10px;right:10px;width:52px;height:8px}
+  .tonearm::after{width:18px;height:18px;top:-5px}
+  .now-playing{padding:10px 10px}
+  .np-label{font-size:10px;letter-spacing:2px}
+  .np-title{font-size:19px;line-height:1.2}
+  .np-art{font-size:14px;line-height:1.3}
+  .np-meta{font-size:12px;line-height:1.4}
+  .selection-panel{margin:10px 2px 0;padding:12px 10px;border-radius:14px}
+  .selection-title{font-size:11px;letter-spacing:1px}
+  .title-strips{gap:8px}
+  .strip{flex:1 1 100%;min-width:0;padding:9px}
+  .strip label{font-size:10px}
+  .strip select{font-size:16px;padding:13px 10px}
+  .coin-row{flex-direction:column;gap:10px}
+  .coin-slot,.make-selection{flex:1 1 100%;min-width:0;width:100%;min-height:56px}
+  .coin-slot{font-size:16px;padding:13px 10px}
+  .make-selection{font-size:19px;padding:15px 10px}
+  .make-selection.genre{font-size:16px;padding:14px 10px;min-height:52px}
+  .counter{flex-direction:column;gap:6px;text-align:center;font-size:12px;padding:10px}
+  .counter b{font-size:14px}
+  .result{padding:12px 10px}
+  .result .r-title{font-size:21px}
+  .result .r-art{font-size:15px}
+  .btns{flex-direction:column}
+  .btn{flex:1 1 100%;min-width:0;width:100%}
+  .controls-row{flex-direction:column}
+  .controls-row button{flex:1 1 100%;min-width:0;width:100%}
+  .hist h3{font-size:13px}
+  .item{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}
+  .item small{line-height:1.4}
+  .speaker{margin:10px 2px 0;padding:12px}
+  .speaker-grille{height:96px}
+  .starburst{width:64px;height:64px;font-size:30px}
+  .speaker-label{font-size:10px;letter-spacing:2px;line-height:1.4}
+  .kick{font-size:11px;line-height:1.5;padding:0 6px}
+}
+/* Celular chico 360px */
+@media(max-width:360px){
+  .brand{font-size:34px}
+  .vinyl.v-center{width:112px;height:112px}
+  .vinyl.v-center::before{inset:30px}
+  .np-title{font-size:18px}
+  .make-selection{font-size:17px}
+  .bubble-tube{display:none} /* en pantallas muy chicas, que no moleste */
+}
+/* Evitar scroll horizontal por cualquier desborde */
+*{max-width:100%}
+.jukebox *{max-width:100%}
+select,input{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -107,24 +213,24 @@ header{text-align:center}
 <div class="jukebox" id="jukebox">
   <div class="bubble-tube left"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="bubble-tube right"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="arch">
+  <div class="arch" id="archTop" title="Tocá acá para hacer funcionar la rocola">
     <div class="arch-lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="brand">RuedaMix<small>★ ROCOLA DE COMPILADOS ★</small></div>
     <div class="arch-sub">HIGH FIDELITY &bull; <b>44974 SELECCIONES</b> &bull; SIN REPETIR HASTA TERMINAR</div>
     <div><span class="badge">44974 discos &bull; Sin sellos &bull; Sin temas clave</span></div>
   </div>
-  <div class="glass" id="glass">
+  <div class="glass" id="glass" title="Tocá el circulito / el vinilo para hacer funcionar la rocola">
     <div class="vinyl-stack">
       <div class="vinyl v-left"></div>
-      <div class="vinyl v-center" id="vinylCentro"><div class="vinyl-label"><span id="vinylLabel">Rueda<br>Mix</span></div></div>
+      <div class="vinyl v-center" id="vinylCentro" title="Tocá el circulito para hacer funcionar la rocola"><div class="vinyl-label"><span id="vinylLabel">Rueda<br>Mix</span></div></div>
       <div class="vinyl v-right"></div>
     </div>
-    <div class="tonearm" id="tonearm"></div>
+    <div class="tonearm" id="tonearm" title="Tocá para hacer funcionar la rocola"></div>
     <div class="now-playing">
       <div class="np-label">&bull; AHORA SONANDO &bull;</div>
       <div class="np-title" id="npTitle">Eleg&iacute; un disco y toc&aacute; HACER SELECCI&Oacute;N</div>
       <div class="np-art" id="npArt">Compilados, recopilatorios, antolog&iacute;as de varios artistas, enganchados, megamix y sets de DJ &mdash; todos de 20 minutos o m&aacute;s</div>
-      <div class="np-meta" id="npMeta">Toc&aacute; la ranura de moneda, el bot&oacute;n rojo o la barra espaciadora, como en una rocola de verdad</div>
+      <div class="np-meta" id="npMeta">Toc&aacute; el circulito del vinilo de arriba, la ranura de moneda, el bot&oacute;n rojo o la barra espaciadora, como en una rocola de verdad</div>
     </div>
   </div>
   <div class="selection-panel">
@@ -167,7 +273,7 @@ function poblar(){ const dec=$('decada'), tip=$('tipo'), gen=$('genero'); const 
 function actualizarInfoGenero(){ const gen=$('genero'); if(!gen) return; const g=gen.value; const info=$('infoGenero'); if(!info) return; if(!g){ info.textContent=DISCOS.length+' discos en total. Elegí un género para sortear solo entre esos.'; } else { const n=DISCOS.filter(x=>x[3]===g).length; info.textContent=n+' discos de '+g+'. Tocá SOLO ESTE GÉNERO para sortear solo entre esos.'; } }
 function filtrados(){ const d=$('decada').value, t=$('tipo').value, g=$('genero') ? $('genero').value : ''; return DISCOS.filter(x=> (!d||x[2]===d) && (!t||x[4]===t) && (!g||x[3]===g)); }
 function mezclar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a}
-function reiniciar(silencioso){ seleccionando=false; const jb=$('jukebox'); if(jb) jb.classList.remove('playing'); pool=mezclar(filtrados().slice()); drawn=[]; totalFiltrado=pool.length; $('van').textContent='0'; $('total').textContent=totalFiltrado; $('quedan').textContent=totalFiltrado; $('resultado').classList.remove('show'); $('resultado').innerHTML=''; $('historial').innerHTML='<p class="muted">Todavía no sonó ninguno. Insertá una moneda.</p>'; $('sortear').disabled = totalFiltrado===0; $('sortear').textContent = totalFiltrado===0?'SIN RESULTADOS CON ESE FILTRO':'\u25b6 HACER SELECCI\u00d3N'; const btnG=$('sortearGenero'); if(btnG){ btnG.disabled = totalFiltrado===0; const gg=$('genero')?$('genero').value:''; btnG.textContent = gg ? '\u{1F3AF} SOLO '+gg+' ('+totalFiltrado+')' : '\u{1F3AF} SOLO ESTE G\u00c9NERO / SUBG\u00c9NERO'; } actualizarInfoGenero(); if(!silencioso){ $('npTitle').textContent='Elegí un disco y tocá HACER SELECCI\u00d3N'; $('npArt').textContent='Compilados, recopilatorios, antologías de varios artistas, enganchados, megamix y sets de DJ \u2014 todos de 20 minutos o más'; $('npMeta').textContent='Tocá la ranura de moneda, el botón rojo o la barra espaciadora, como en una rocola de verdad'; $('vinylLabel').innerHTML='Rueda<br>Mix'; } }
+function reiniciar(silencioso){ seleccionando=false; const jb=$('jukebox'); if(jb) jb.classList.remove('playing'); pool=mezclar(filtrados().slice()); drawn=[]; totalFiltrado=pool.length; $('van').textContent='0'; $('total').textContent=totalFiltrado; $('quedan').textContent=totalFiltrado; $('resultado').classList.remove('show'); $('resultado').innerHTML=''; $('historial').innerHTML='<p class="muted">Todavía no sonó ninguno. Insertá una moneda.</p>'; $('sortear').disabled = totalFiltrado===0; $('sortear').textContent = totalFiltrado===0?'SIN RESULTADOS CON ESE FILTRO':'\u25b6 HACER SELECCI\u00d3N'; const btnG=$('sortearGenero'); if(btnG){ btnG.disabled = totalFiltrado===0; const gg=$('genero')?$('genero').value:''; btnG.textContent = gg ? '\u{1F3AF} SOLO '+gg+' ('+totalFiltrado+')' : '\u{1F3AF} SOLO ESTE G\u00c9NERO / SUBG\u00c9NERO'; } actualizarInfoGenero(); if(!silencioso){ $('npTitle').textContent='Elegí un disco y tocá HACER SELECCI\u00d3N'; $('npArt').textContent='Compilados, recopilatorios, antologías de varios artistas, enganchados, megamix y sets de DJ \u2014 todos de 20 minutos o más'; $('npMeta').textContent='Tocá el circulito del vinilo de arriba, la ranura de moneda, el botón rojo o la barra espaciadora, como en una rocola de verdad'; $('vinylLabel').innerHTML='Rueda<br>Mix'; } }
 function ensureAudio(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); }
 function sonidoMecanismo(){ if(!sonidoActivado) return; ensureAudio(); if(!audioCtx) return; const t=audioCtx.currentTime; const o1=audioCtx.createOscillator(), g1=audioCtx.createGain(); o1.type='sine'; o1.frequency.setValueAtTime(2400,t); o1.frequency.exponentialRampToValueAtTime(1200,t+0.08); g1.gain.setValueAtTime(0.12,t); g1.gain.exponentialRampToValueAtTime(0.001,t+0.12); o1.connect(g1); g1.connect(audioCtx.destination); o1.start(t); o1.stop(t+0.13); const o2=audioCtx.createOscillator(), g2=audioCtx.createGain(); o2.type='square'; o2.frequency.setValueAtTime(120,t+0.25); o2.frequency.exponentialRampToValueAtTime(60,t+0.35); g2.gain.setValueAtTime(0.10,t+0.25); g2.gain.exponentialRampToValueAtTime(0.001,t+0.4); o2.connect(g2); g2.connect(audioCtx.destination); o2.start(t+0.25); o2.stop(t+0.42); for(let i=0;i<6;i++){ const tt=t+0.45+i*0.22; const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='square'; o.frequency.value=900+i*60; g.gain.setValueAtTime(0.06,tt); g.gain.exponentialRampToValueAtTime(0.001,tt+0.06); o.connect(g); g.connect(audioCtx.destination); o.start(tt); o.stop(tt+0.07); } }
 function winSound(){ if(!sonidoActivado) return; ensureAudio(); if(!audioCtx) return; [523,659,784,1046].forEach((f,i)=>{ setTimeout(()=>{ const t=audioCtx.currentTime; const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='triangle'; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(0.22,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.35); o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+0.36); }, i*110); }); }
@@ -177,7 +283,13 @@ function mostrarResultado(d){ $('van').textContent=drawn.length; $('quedan').tex
 function descargarTxt(){ const lineas=[]; lineas.push('LISTADO COMPLETO - RuedaMix Rocola de Compilados'); lineas.push('Total: '+DISCOS.length+' discos - Todos de 20 minutos o más - Sin tributos'); lineas.push('Generado desde RuedaMix'); lineas.push(''); DISCOS.forEach((d,i)=>{ lineas.push((i+1)+'. '+d[0]+' - '+d[1]+' - '+d[2]+' - '+d[3]+' - '+d[4]); }); const blob=new Blob([lineas.join('\n')],{type:'text/plain;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='RuedaMix-'+DISCOS.length+'-discos.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
 function sortear(){ if(seleccionando) return; if(!pool.length){ $('resultado').classList.add('show'); $('resultado').innerHTML='<div class="r-title">\u00a1Se termin\u00f3 el cat\u00e1logo!</div><p class="r-line">Ya sonaron todos los discos de este filtro. Toc\u00e1 BORRAR SELECCIONES para recargar la rocola.</p>'; $('npTitle').textContent='\u00a1Se termin\u00f3 el cat\u00e1logo!'; $('npArt').textContent='Ya sonaron todos los discos con ese filtro.'; $('npMeta').textContent='Toc\u00e1 BORRAR SELECCIONES para volver a empezar.'; return; } seleccionando=true; const jb=$('jukebox'); if(jb) jb.classList.add('playing'); $('sortear').disabled=true; $('sortear').textContent='Buscando disco...'; $('sortearGenero').disabled=true; $('npTitle').textContent='Buscando tu disco en el carrusel...'; $('npArt').textContent='El mecanismo est\u00e1 girando'; $('npMeta').textContent='Esper\u00e1 que el vinilo baje al plato...'; sonidoMecanismo(); setTimeout(()=>{ const d=pool.pop(); drawn.unshift(d); const jb2=$('jukebox'); if(jb2) jb2.classList.remove('playing'); seleccionando=false; $('sortear').disabled=false; $('sortear').textContent='\u25b6 HACER SELECCI\u00d3N'; const btnG2=$('sortearGenero'); if(btnG2){ const gg2=$('genero')?$('genero').value:''; btnG2.disabled=false; btnG2.textContent = gg2 ? '\u{1F3AF} SOLO '+gg2+' ('+pool.length+')' : '\u{1F3AF} SOLO ESTE G\u00c9NERO / SUBG\u00c9NERO'; } winSound(); $('vinylLabel').innerHTML = d[0].slice(0,28).replace(/ /g,'<br>') || 'RuedaMix'; $('npTitle').textContent=d[0]; $('npArt').textContent=d[1]+' \u2022 '+d[3]; $('npMeta').textContent=d[4]+' \u2022 '+d[2]+' \u2022 Disco '+drawn.length+' de '+totalFiltrado+' \u2022 Quedan '+pool.length; mostrarResultado(d); }, 2600); }
 function sortearGenero(){ const gen=$('genero'); if(!gen || !gen.value){ alert('Eleg\u00ed primero un g\u00e9nero / subg\u00e9nero en el desplegable de arriba.'); if(gen) gen.focus(); return; } const g=gen.value; const ya=new Set(drawn.map(x=>x[0])); pool=mezclar(DISCOS.filter(x=>x[3]===g && !ya.has(x[0])).slice()); totalFiltrado=DISCOS.filter(x=>x[3]===g).length; $('total').textContent=totalFiltrado; $('quedan').textContent=pool.length; sortear(); }
-$('sortear').onclick=sortear; if($('coinSlot')) $('coinSlot').onclick=sortear; $('descargarTxt').onclick=descargarTxt; $('reiniciar').onclick=()=>reiniciar(false); $('decada').onchange=()=>reiniciar(true); $('tipo').onchange=()=>reiniciar(true); if($('genero')) $('genero').onchange=()=>reiniciar(true); $('sortearGenero').onclick=sortearGenero; $('sonidoBtn').onclick=()=>{ sonidoActivado=!sonidoActivado; $('sonidoBtn').textContent = sonidoActivado ? '\u{1F50A} SONIDO: ACTIVADO' : '\u{1F507} SONIDO: APAGADO'; }; document.addEventListener('keydown',e=>{ if(e.code==='Space' && !['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName)){ e.preventDefault(); sortear() }}); poblar(); reiniciar(true);
+$('sortear').onclick=sortear; if($('coinSlot')) $('coinSlot').onclick=sortear;
+  // Circulito de la zona superior: el vinilo central, todo el vidrio y el arco también hacen funcionar la rocola
+  if($('vinylCentro')) $('vinylCentro').onclick=sortear;
+  if($('glass')) $('glass').onclick=sortear;
+  if($('archTop')) $('archTop').onclick=sortear;
+  if($('tonearm')) $('tonearm').onclick=sortear;
+  var _vs=document.querySelector('.vinyl-stack'); if(_vs) _vs.onclick=sortear; $('descargarTxt').onclick=descargarTxt; $('reiniciar').onclick=()=>reiniciar(false); $('decada').onchange=()=>reiniciar(true); $('tipo').onchange=()=>reiniciar(true); if($('genero')) $('genero').onchange=()=>reiniciar(true); $('sortearGenero').onclick=sortearGenero; $('sonidoBtn').onclick=()=>{ sonidoActivado=!sonidoActivado; $('sonidoBtn').textContent = sonidoActivado ? '\u{1F50A} SONIDO: ACTIVADO' : '\u{1F507} SONIDO: APAGADO'; }; document.addEventListener('keydown',e=>{ if(e.code==='Space' && !['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName)){ e.preventDefault(); sortear() }}); poblar(); reiniciar(true);
 </script>
 </body>
 </html>
